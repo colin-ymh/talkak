@@ -1,0 +1,5 @@
+audio-backups/
+dist/*.zip
+dist/*.xcarchive/
+dist/developer-id/
+dist/staple-work/
