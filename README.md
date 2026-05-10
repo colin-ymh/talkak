@@ -1,49 +1,72 @@
 # talkak
 
-talkak is a macOS-only menu bar app that plays local typing sounds when the user presses keys.
+Native macOS menu bar app that plays typing sounds locally when you press keys.
 
-The app is planned as a native macOS app built with Swift and SwiftUI. It is privacy-sensitive by design: keyboard events are used only to trigger local sound playback. talkak must not store typed text, log typed text, transmit input data, or add analytics.
+talkak is built with Swift and SwiftUI. It listens for global key down events only to trigger local sound playback, and it does not store, inspect, log, or transmit typed content.
 
-## MVP Scope
+## Download
 
-The initial version includes only:
+The latest notarized build is distributed from GitHub Releases.
 
-- macOS menu bar app
-- Global key down detection
-- Low-latency local sound playback
-- Enable / disable toggle
+- Minimum macOS version: macOS 14.0
+- Package: `talkak-1.0-notarized.zip`
+- Install: unzip, move `talkak.app` to `/Applications`, then open it
+
+On first launch, macOS will ask for Accessibility permission. This is required so talkak can detect key presses globally while running in the menu bar.
+
+## Features
+
+- Menu bar app with a lightweight SwiftUI interface
+- Global key down detection using macOS Accessibility permission
+- Low-latency local typing sound playback
+- Enable and disable toggle
 - Volume control
-- Basic sound profile selection
-- Accessibility permission status and guide
-- UserDefaults-based local settings
-- Quit action
+- Multiple built-in sound profiles
+- Separate Enter key sound profile override
+- Local settings persistence with `UserDefaults`
+- No analytics, accounts, network calls, or cloud sync
 
-## Out of Scope for MVP
-
-The MVP does not include:
-
-- App-specific profiles
-- Custom sound upload
-- Typing statistics
-- Cloud sync
-- Login system
-- Payment or licensing
-- App Store integration
-- DMG notarization automation
-- Network logging
-- Analytics
-- AI features
-
-## Privacy Principles
+## Privacy
 
 talkak is not a keylogger.
 
-- It must not store typed characters.
-- It must not print typed characters to the console.
-- It must not transmit keyboard input or typed content.
-- It must not add analytics, crash reporting SDKs, cloud sync, accounts, or network APIs.
-- It should request only the Accessibility permission needed to detect key down events.
-- It should explain clearly that all processing happens locally on the Mac.
+- Typed characters are not stored.
+- Typed characters are not printed to logs.
+- Keyboard input is not transmitted.
+- No analytics or tracking SDKs are included.
+- All sound playback happens locally on the Mac.
+
+The app only uses keyboard events to classify the key type, such as normal, space, enter, or backspace, then plays the matching local sound.
+
+## Development
+
+Requirements:
+
+- macOS
+- Xcode
+- Swift / SwiftUI
+
+Build from the command line:
+
+```bash
+xcodebuild -project talkak.xcodeproj -scheme talkak -configuration Debug -destination platform=macOS build
+```
+
+Create a Developer ID export:
+
+```bash
+xcodebuild -project talkak.xcodeproj -scheme talkak -configuration Release -destination generic/platform=macOS -archivePath /private/tmp/talkak-1.0.xcarchive archive
+xcodebuild -exportArchive -archivePath /private/tmp/talkak-1.0.xcarchive -exportPath /private/tmp/talkak-release-export -exportOptionsPlist dist/ExportOptions-developer-id.plist
+```
+
+## Project Notes
+
+- Platform: macOS only
+- UI: SwiftUI and AppKit
+- Keyboard events: `CGEventTap`
+- Audio: `AVFoundation`
+- Settings: `UserDefaults`
+- Distribution: Developer ID signed and notarized
 
 ## Documentation
 
